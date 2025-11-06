@@ -1,7 +1,7 @@
 {
   "scripts": {
     "build": "NODE_ENV=production node esbuild.mjs",
-    "dev": "node esbuild.mjs --watch"
+    "dev": "node esbuild.mjs --dev"
   },
   "devDependencies": {
     "esbuild": "0.25.12"
