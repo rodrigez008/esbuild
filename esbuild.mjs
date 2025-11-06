@@ -1,20 +1,28 @@
 import * as esbuild from 'esbuild'
 
-try {
-     await esbuild.build({
-        entryPoints: ['src/index.jsx'],
-        bundle: true,
-        minify: false,
-        sourcemap: true,
-        target: ['esnext'],
-        outdir: 'dist/out.js',
-        platform: 'node',
-        define: {
-            "process.env.NODE_ENV": "'development'"
-        }
-    })
+const options = {
+    entryPoints: ['src/index.jsx'],
+    bundle: true,
+    minify: false,
+    sourcemap: true,
+    outdir: 'dist/out.js',
+    platform: 'node',
+    define: {
+        "process.env.NODE_ENV": "'development'"
+    }
+}
 
-} catch (e) {
-    console.error("An error accurred", e);
-    proccess.exit(1);
+const isWatchingMode = process.argv.includes("--watch")
+
+if(isWatchingMode) {
+    (async () => {
+    const ctx = await esbuild.context(options);
+    console.log(ctx)
+    await ctx.watch();
+    console.log('Watching for changes...');
+  })();
+} else {
+    esbuild.build(options)
+    .then(() => console.log('Build completed!'))
+    .catch(() => process.exit(1));
 }
