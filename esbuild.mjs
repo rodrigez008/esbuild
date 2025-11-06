@@ -1,18 +1,20 @@
-import esbuild from 'esbuild'
+import * as esbuild from 'esbuild'
 
-const building = async () => {
-    await esbuild.build({
-    entryPoints: ['app.jsx'],
-    bundle: true,
-    minify: true,
-    sourcemap: true,
-    target: ['chrome58', 'firefox57', 'safari11', 'edge16'],
-    outfile: 'dist/out.js',
-    platform: 'node',
+try {
+     await esbuild.build({
+        entryPoints: ['src/index.jsx'],
+        bundle: true,
+        minify: false,
+        sourcemap: true,
+        target: ['esnext'],
+        outdir: 'dist/out.js',
+        platform: 'node',
+        define: {
+            "process.env.NODE_ENV": "'development'"
+        }
     })
 
-console.log("Finished")
-
+} catch (e) {
+    console.error("An error accurred", e);
+    proccess.exit(1);
 }
-
-building()
