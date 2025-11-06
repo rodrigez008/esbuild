@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "build": "esbuild app.jsx --bundle --outfile=dist/out.js"
+  },
   "devDependencies": {
     "esbuild": "0.25.12"
   },
