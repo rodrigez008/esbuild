@@ -1,22 +1,11 @@
 import * as esbuild from 'esbuild'
 import fs from 'fs';
 
-const html = `
-    <!DOCTYPE html>
-    <html lang="ru">
-    <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My App</title>
-    </head>
-    <body>
-    <div id="root"></div>
-    <script src="/index.js"></script>
-    </body>
-    </html>
-`;
+if (!fs.existsSync('dist')) {
+  fs.mkdirSync('dist');
+}
 
-fs.writeFileSync('dist/index.html', html);
+fs.copyFileSync('index.html', 'dist/index.html');
 
 const options = {
     entryPoints: ['src/index.jsx'],
@@ -38,6 +27,7 @@ const isDevMode = process.argv.includes("--dev")
 if(isDevMode) {
 
     (async () => {
+
     const ctx = await esbuild.context(options);
     await ctx.watch();
     await ctx.serve({
@@ -45,6 +35,7 @@ if(isDevMode) {
         port: 3000
     })
     console.log('🚀 Server running on http://localhost:3000');
+    
   })();
 
 } else {
