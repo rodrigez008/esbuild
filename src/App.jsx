@@ -1,3 +1,10 @@
-import React from 'react'
+import React from "react"
+import s from "./index.module.scss"
 
-export const App = () => <h1>Hello, world!<span>Second2</span></h1>
+export const App = () => {
+  return (
+    <h1 className={s.container}>
+      Hello, world!<span>Second2</span>
+    </h1>
+  )
+}
