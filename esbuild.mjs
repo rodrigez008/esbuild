@@ -1,13 +1,6 @@
 import * as esbuild from "esbuild"
-import fs from "fs"
-
 import { sassPlugin } from "esbuild-sass-plugin"
-
-if (!fs.existsSync("dist")) {
-  fs.mkdirSync("dist")
-}
-
-fs.copyFileSync("index.html", "dist/index.html")
+import { esbuildHtmlPlugin } from "./esbuild-plugin/htmlPlugin.mjs"
 
 const options = {
   entryPoints: ["src/index.jsx"],
@@ -22,7 +15,7 @@ const options = {
   loader: {
     ".svg": "file",
   },
-  plugins: [sassPlugin()],
+  plugins: [sassPlugin(), esbuildHtmlPlugin],
 }
 
 const isDevMode = process.argv.includes("--dev")
